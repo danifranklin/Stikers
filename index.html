@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>StickerStudio WA PRO — Móvil & GitHub Pages</title>
   <style>
     :root {
@@ -550,6 +550,106 @@
       margin-bottom: 4px;
     }
 
+    /* ===== Flujo destacado de descarga (WebP + Audio) ===== */
+    .mobile-flow {
+      margin-top: 12px;
+      background: linear-gradient(160deg, rgba(37, 211, 102, 0.16), rgba(56, 189, 248, 0.10));
+      border: 1px solid rgba(37, 211, 102, 0.55);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      box-shadow: 0 0 0 1px rgba(37, 211, 102, 0.08) inset;
+    }
+
+    .mobile-flow-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #b8ffd4;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .mobile-flow-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      background: rgba(11, 17, 21, 0.78);
+      border: 1px solid rgba(37, 211, 102, 0.55);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, transform 0.05s;
+    }
+
+    .step-btn:hover:not(:disabled),
+    .step-btn:active:not(:disabled) {
+      border-color: var(--accent);
+      background: rgba(37, 211, 102, 0.18);
+      transform: scale(0.995);
+    }
+
+    .step-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #05140b;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .step-text {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .step-text strong {
+      font-size: 0.86rem;
+    }
+
+    .step-text small {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .step-dl {
+      font-size: 1.05rem;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .mobile-flow-note {
+      margin-top: 10px;
+      font-size: 0.75rem;
+      color: #cdeedd;
+      background: rgba(0, 0, 0, 0.28);
+      border-radius: 8px;
+      padding: 8px 10px;
+      line-height: 1.4;
+    }
+
+    @media (min-width: 880px) {
+      .mobile-flow { margin-top: 10px; }
+    }
+
     .toast {
       position: fixed;
       bottom: 18px;
@@ -725,6 +825,45 @@
             <audio id="previewAudio" controls style="width:100%;max-height:36px;" hidden></audio>
           </div>
 
+          <!-- Flujo destacado: descarga WebP + Audio por separado -->
+          <div class="mobile-flow" id="mobileFlow">
+            <div class="mobile-flow-title">
+              📥 Flujo recomendado en el celular · cuenta en modo recibir/reenviar
+            </div>
+            <div class="mobile-flow-steps">
+              <button type="button" class="step-btn" id="btnQuickWebp" disabled>
+                <span class="step-num">1</span>
+                <span class="step-text">
+                  <strong>Descargar Sticker (.webp)</strong>
+                  <small>Se guarda en Galería / Descargas</small>
+                </span>
+                <span class="step-dl">⬇</span>
+              </button>
+
+              <button type="button" class="step-btn" id="btnQuickAudio" disabled>
+                <span class="step-num">2</span>
+                <span class="step-text">
+                  <strong>Descargar Audio (.wav)</strong>
+                  <small>Se guarda en Descargas</small>
+                </span>
+                <span class="step-dl">⬇</span>
+              </button>
+
+              <button type="button" class="step-btn" id="btnQuickZip" disabled>
+                <span class="step-num">3</span>
+                <span class="step-text">
+                  <strong>Descargar Pack completo (.zip)</strong>
+                  <small>Respaldo con todo junto</small>
+                </span>
+                <span class="step-dl">⬇</span>
+              </button>
+            </div>
+            <div class="mobile-flow-note">
+              Luego abre <strong>WhatsApp → Stickers → Crear</strong>, importa el WebP y asocia el audio;
+              o reenvía ambos archivos por separado a tus contactos.
+            </div>
+          </div>
+
           <div class="desktop-notice" id="desktopNotice">
             <strong>Modo Escritorio detectado:</strong> En PC se oculta/desactiva el envío directo por <code>navigator.share</code> para evitar errores en WhatsApp Desktop. Descarga el ZIP o los archivos y pásalos a tu celular para importarlos o enviarlos en WhatsApp.
           </div>
@@ -794,11 +933,11 @@
           </div>
 
           <div class="guide-box">
-            <strong>Cómo usarlo desde el celular (GitHub Pages):</strong>
+            <strong>Cómo usarlo en el celular (cuenta en modo recibir/reenviar):</strong>
             <ol>
-              <li>Abre esta URL <code>https://</code> en el navegador de tu teléfono.</li>
-              <li>Pulsa <strong>Compartir a WhatsApp</strong> para mandar el clip/audio o guarda <code>sticker_512x512.webp</code> y ábrelo con tu app de packs de stickers.</li>
-              <li>Si tu cuenta de WhatsApp móvil tiene activa la función de stickers con sonido, usa <strong>Stickers → Crear sticker</strong> y selecciona el archivo con sonido.</li>
+              <li>Pulsa <strong>1. Descargar Sticker (.webp)</strong> y <strong>2. Descargar Audio (.wav)</strong> del bloque verde de arriba. Quedan en tu carpeta de <code>Descargas</code>.</li>
+              <li>Abre <strong>WhatsApp → Stickers → Crear</strong> y selecciona <code>sticker_512x512.webp</code> para armar el sticker.</li>
+              <li>Para reenviar: comparte el <strong>WebP</strong> y el <strong>audio</strong> por separado a tus contactos, o usa el <strong>.zip</strong> si prefieres un solo archivo de respaldo.</li>
             </ol>
           </div>
         </div>
@@ -1627,6 +1766,14 @@
       updateRow(2, g.audio, "Audio recortado WAV");
       updateRow(3, g.video, "Clip cuadrado con sonido");
       updateRow(4, g.json, "Manifiesto del pack");
+
+      // Activar/desactivar atajos del flujo destacado
+      const btnQuickWebp = document.getElementById("btnQuickWebp");
+      const btnQuickAudio = document.getElementById("btnQuickAudio");
+      const btnQuickZip = document.getElementById("btnQuickZip");
+      if (btnQuickWebp) btnQuickWebp.disabled = !g.webp;
+      if (btnQuickAudio) btnQuickAudio.disabled = !g.audio;
+      if (btnQuickZip) btnQuickZip.disabled = !g.zip;
     }
 
     function descargarBlob(blob, filename) {
@@ -1697,6 +1844,38 @@
         }
       });
     });
+
+    // Atajos del flujo destacado (descarga directa WebP + Audio + ZIP)
+    const btnQuickWebpEl = document.getElementById("btnQuickWebp");
+    const btnQuickAudioEl = document.getElementById("btnQuickAudio");
+    const btnQuickZipEl = document.getElementById("btnQuickZip");
+
+    if (btnQuickWebpEl) {
+      btnQuickWebpEl.addEventListener("click", () => {
+        if (state.generated && state.generated.webp) {
+          descargarBlob(state.generated.webp.blob, state.generated.webp.name);
+          showToast("Sticker .webp descargado. Búscalo en Descargas/Galería.");
+        }
+      });
+    }
+
+    if (btnQuickAudioEl) {
+      btnQuickAudioEl.addEventListener("click", () => {
+        if (state.generated && state.generated.audio) {
+          descargarBlob(state.generated.audio.blob, state.generated.audio.name);
+          showToast("Audio .wav descargado. Búscalo en Descargas.");
+        }
+      });
+    }
+
+    if (btnQuickZipEl) {
+      btnQuickZipEl.addEventListener("click", () => {
+        if (state.generated && state.generated.zip) {
+          descargarBlob(state.generated.zip.blob, state.generated.zip.name);
+          showToast("Pack .zip descargado.");
+        }
+      });
+    }
 
     window.addEventListener("DOMContentLoaded", aplicarPoliticaDispositivo);
     window.addEventListener("resize", aplicarPoliticaDispositivo);
