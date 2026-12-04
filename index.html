@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>StickerStudio WA PRO — Móvil & GitHub Pages</title>
+  <style>
+    :root {
+      --bg: #0b1115;
+      --surface: #121c22;
+      --surface-2: #18252e;
+      --border: #253744;
+      --text: #eef5f9;
+      --muted: #94a8b6;
+      --accent: #25d366;
+      --accent-hover: #1eb857;
+      --accent-soft: rgba(37, 211, 102, 0.14);
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.14);
+      --info: #38bdf8;
+      --info-soft: rgba(56, 189, 248, 0.14);
+      --danger: #ef4444;
+      --radius: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top, #13222c 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100dvh;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), #128c7e);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      font-weight: 800;
+      color: #06130b;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(37, 211, 102, 0.35);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .env-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 880px) {
+      .grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: start;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .card:last-child {
+      margin-bottom: 0;
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .dropzone {
+      border: 1.5px dashed #334d5e;
+      background: var(--surface-2);
+      border-radius: var(--radius-sm);
+      padding: 16px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .dropzone:hover,
+    .dropzone.dragover {
+      border-color: var(--accent);
+      background: rgba(37, 211, 102, 0.06);
+    }
+
+    .dropzone strong {
+      display: block;
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+    }
+
+    .dropzone span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .file-info {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--accent);
+      word-break: break-all;
+      min-height: 18px;
+    }
+
+    .audio-row {
+      margin-top: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+
+    .audio-row label.title-lbl {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .controls-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .field-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .field-val {
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    input[type="file"] {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.86rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+      height: 22px;
+    }
+
+    .hint {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 0.8rem;
+    }
+
+    .seg-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .seg-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .seg-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .seg-btn strong {
+      display: block;
+      font-size: 0.82rem;
+    }
+
+    .seg-btn span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .btn-primary {
+      width: 100%;
+      margin-top: 14px;
+      background: var(--accent);
+      color: #05140b;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s, transform 0.05s;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .progress-wrap {
+      margin-top: 12px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      margin-bottom: 6px;
+      color: var(--muted);
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #16a34a, var(--accent));
+      transition: width 0.2s ease;
+    }
+
+    .preview-box {
+      background: #0d171d;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sticker-stage {
+      width: 220px;
+      height: 220px;
+      border-radius: 12px;
+      background-image:
+        linear-gradient(45deg, #1a262f 25%, transparent 25%),
+        linear-gradient(-45deg, #1a262f 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1a262f 75%),
+        linear-gradient(-45deg, transparent 75%, #1a262f 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid #2b3f4d;
+      position: relative;
+    }
+
+    .sticker-stage img,
+    .sticker-stage video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 460px) {
+      .action-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn-share {
+      background: var(--accent);
+      color: #06140b;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+    }
+
+    .desktop-notice {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--warn-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+      font-size: 0.78rem;
+      display: none;
+    }
+
+    .desktop-notice.visible {
+      display: block;
+    }
+
+    .file-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .file-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .file-meta {
+      min-width: 0;
+    }
+
+    .file-name {
+      font-size: 0.83rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .file-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .file-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .icon-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .icon-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .guide-box {
+      background: var(--info-soft);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      font-size: 0.78rem;
+      color: #e0f2fe;
+      margin-top: 12px;
+    }
+
+    .guide-box ol {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+
+    .guide-box li {
+      margin-bottom: 4px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #102419;
+      color: #dcfce7;
+      border: 1px solid var(--accent);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 999;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-icon">WA</div>
+        <div>
+          <h1>StickerStudio WA <span class="badge">Móvil + GitHub Pages</span></h1>
+          <p>Genera WebP 512×512, ícono 96×96, audio recortado, MP4 y pack ZIP</p>
+        </div>
+      </div>
+      <div class="env-pill" id="envBadge">
+        <span class="dot"></span>
+        <span id="envLabel">Detectando entorno...</span>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- COLUMNA IZQUIERDA: EDICIÓN -->
+      <div>
+        <div class="card">
+          <div class="card-title">
+            <span>1. Archivo visual (Video o Imagen)</span>
+            <span style="font-size:0.74rem;color:var(--muted);">512×512 px</span>
+          </div>
+
+          <div class="dropzone" id="visualDropzone">
+            <input type="file" id="visualInput" accept="video/*,image/*" hidden />
+            <strong>Toca aquí para elegir un video o imagen</strong>
+            <span>MP4, MOV, WebM, PNG, JPG o WebP • Recomendado 2–5 s</span>
+          </div>
+          <div class="file-info" id="visualInfo">Ningún archivo seleccionado (se usará una animación de prueba al generar si no eliges uno).</div>
+
+          <div class="audio-row">
+            <label class="title-lbl" for="audioInput">2. Pista de audio (opcional si el video ya tiene sonido)</label>
+            <input type="file" id="audioInput" accept="audio/*" />
+            <div class="hint" id="audioInfo">Si no subes audio externo, se extraerá el sonido del video (si tiene).</div>
+
+            <div class="controls-grid">
+              <div class="field">
+                <div class="field-header">
+                  <span>Ganancia de volumen</span>
+                  <span class="field-val" id="gainVal">100%</span>
+                </div>
+                <input type="range" id="gainRange" min="50" max="200" step="5" value="100" />
+              </div>
+
+              <div class="field">
+                <div class="field-header">
+                  <span>Normalización</span>
+                  <span class="field-val" id="normState">Activa</span>
+                </div>
+                <div class="toggle-row">
+                  <span>Ajustar pico a 0 dB</span>
+                  <input type="checkbox" id="normalizeCheck" checked />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="controls-grid">
+            <div class="field">
+              <div class="field-header">
+                <label for="startSec">Segundo de inicio</label>
+                <span class="field-val" id="startVal">0.0 s</span>
+              </div>
+              <input type="number" id="startSec" min="0" max="120" step="0.5" value="0" />
+              <div class="hint">Inicio del recorte en video y audio</div>
+            </div>
+
+            <div class="field">
+              <div class="field-header">
+                <span>Duración (1 a 10 s)</span>
+                <span class="field-val" id="durVal">4.0 s</span>
+              </div>
+              <input type="range" id="durRange" min="1" max="10" step="0.5" value="4" />
+              <div class="hint">3–5 s ideal para mantener ≤ 500 KB</div>
+            </div>
+          </div>
+
+          <div class="seg-group" id="fitGroup">
+            <button type="button" class="seg-btn active" data-fit="contain">
+              <strong>Contain (Transparente)</strong>
+              <span>Encaja completo en 512×512 px</span>
+            </button>
+            <button type="button" class="seg-btn" data-fit="cover">
+              <strong>Cover 1:1 (Llenar)</strong>
+              <span>Recorta al centro sin bordes</span>
+            </button>
+          </div>
+
+          <div class="seg-group" id="borderGroup">
+            <button type="button" class="seg-btn active" data-border="none">
+              <strong>Contorno Limpio</strong>
+              <span>Sin borde adicional</span>
+            </button>
+            <button type="button" class="seg-btn" data-border="white">
+              <strong>Borde Blanco</strong>
+              <span>Estilo pegatina clásica</span>
+            </button>
+          </div>
+
+          <div class="controls-grid" style="grid-template-columns: 1fr 1fr 1fr;">
+            <div class="field">
+              <label for="packName" style="display:block;font-size:0.75rem;color:var(--muted);margin-bottom:4px;">Nombre del Pack</label>
+              <input type="text" id="packName" value="Mis Stickers con Audio" />
+            </div>
+            <div class="field">
+              <label for="packAuthor" style="display:block;font-size:0.75rem;color:var(--muted);margin-bottom:4px;">Autor</label>
+              <input type="text" id="packAuthor" value="StickerStudio WA" />
+            </div>
+            <div class="field">
+              <label for="packEmojis" style="display:block;font-size:0.75rem;color:var(--muted);margin-bottom:4px;">Emojis</label>
+              <input type="text" id="packEmojis" value="😂,🔊,🔥" />
+            </div>
+          </div>
+
+          <button type="button" class="btn-primary" id="generateBtn">
+            <span>⚡ Generar Archivos de Sticker + Audio</span>
+          </button>
+
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span id="statusText">Listo para generar</span>
+              <span id="progressPct">0%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLUMNA DERECHA: VISTA PREVIA Y ENVÍO -->
+      <div>
+        <div class="card">
+          <div class="card-title">
+            <span>2. Vista Previa y Envío</span>
+            <span id="sizeBadge" style="font-size:0.74rem;color:var(--accent);">512×512 px</span>
+          </div>
+
+          <div class="preview-box">
+            <div class="sticker-stage" id="previewStage">
+              <span style="font-size:0.78rem;color:var(--muted);padding:12px;text-align:center;">
+                Genera el sticker para ver la vista previa aquí
+              </span>
+            </div>
+            <audio id="previewAudio" controls style="width:100%;max-height:36px;" hidden></audio>
+          </div>
+
+          <div class="desktop-notice" id="desktopNotice">
+            <strong>Modo Escritorio detectado:</strong> En PC se oculta/desactiva el envío directo por <code>navigator.share</code> para evitar errores en WhatsApp Desktop. Descarga el ZIP o los archivos y pásalos a tu celular para importarlos o enviarlos en WhatsApp.
+          </div>
+
+          <div class="action-row">
+            <button type="button" class="btn-share" id="btnCompartirWhatsApp" disabled>
+              <span>📲 Compartir a WhatsApp</span>
+            </button>
+            <button type="button" class="btn-secondary" id="btnDownloadZip" disabled>
+              <span>📦 Descargar Pack (.ZIP)</span>
+            </button>
+          </div>
+
+          <div class="file-list" id="fileList">
+            <div class="file-item">
+              <div class="file-meta">
+                <div class="file-name">1. sticker_512x512.webp</div>
+                <div class="file-sub">Esperando generación...</div>
+              </div>
+              <div class="file-actions">
+                <button class="icon-btn" data-share="webp" disabled>Compartir</button>
+                <button class="icon-btn" data-dl="webp" disabled>⬇</button>
+              </div>
+            </div>
+
+            <div class="file-item">
+              <div class="file-meta">
+                <div class="file-name">2. tray_icon_96x96.png</div>
+                <div class="file-sub">Esperando generación...</div>
+              </div>
+              <div class="file-actions">
+                <button class="icon-btn" data-dl="tray" disabled>⬇</button>
+              </div>
+            </div>
+
+            <div class="file-item">
+              <div class="file-meta">
+                <div class="file-name">3. sticker_audio.wav</div>
+                <div class="file-sub">Esperando generación...</div>
+              </div>
+              <div class="file-actions">
+                <button class="icon-btn" data-share="audio" disabled>Compartir</button>
+                <button class="icon-btn" data-dl="audio" disabled>⬇</button>
+              </div>
+            </div>
+
+            <div class="file-item">
+              <div class="file-meta">
+                <div class="file-name">4. sticker_con_sonido_importar.webm</div>
+                <div class="file-sub">Esperando generación...</div>
+              </div>
+              <div class="file-actions">
+                <button class="icon-btn" data-share="video" disabled>Compartir</button>
+                <button class="icon-btn" data-dl="video" disabled>⬇</button>
+              </div>
+            </div>
+
+            <div class="file-item">
+              <div class="file-meta">
+                <div class="file-name">5. metadata_pack.json</div>
+                <div class="file-sub">Esperando generación...</div>
+              </div>
+              <div class="file-actions">
+                <button class="icon-btn" data-dl="json" disabled>⬇</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="guide-box">
+            <strong>Cómo usarlo desde el celular (GitHub Pages):</strong>
+            <ol>
+              <li>Abre esta URL <code>https://</code> en el navegador de tu teléfono.</li>
+              <li>Pulsa <strong>Compartir a WhatsApp</strong> para mandar el clip/audio o guarda <code>sticker_512x512.webp</code> y ábrelo con tu app de packs de stickers.</li>
+              <li>Si tu cuenta de WhatsApp móvil tiene activa la función de stickers con sonido, usa <strong>Stickers → Crear sticker</strong> y selecciona el archivo con sonido.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================================
+    // 1. DETECCIÓN DE DISPOSITIVO (MÓVIL VS ESCRITORIO) Y ADAPTACIÓN DE UI
+    // =========================================================================
+    function esDispositivoMovil() {
+      const ua = navigator.userAgent || navigator.vendor || window.opera || "";
+      const porUA = /Android|iPhone|iPad|iPod|Mobile|BlackBerry|IEMobile|Opera Mini/i.test(ua);
+      const porTactil = navigator.maxTouchPoints > 0 && window.matchMedia("(pointer: coarse)").matches;
+      return porUA || porTactil;
+    }
+
+    function aplicarPoliticaDispositivo() {
+      const movil = esDispositivoMovil();
+      const btnShareMain = document.getElementById("btnCompartirWhatsApp");
+      const desktopNotice = document.getElementById("desktopNotice");
+      const envLabel = document.getElementById("envLabel");
+      const shareButtons = document.querySelectorAll('[data-share]');
+
+      if (movil) {
+        envLabel.textContent = "Móvil detectado • Compartir activo";
+        desktopNotice.classList.remove("visible");
+        if (btnShareMain) {
+          btnShareMain.style.display = "";
+        }
+        shareButtons.forEach((b) => {
+          b.style.display = "";
+        });
+      } else {
+        envLabel.textContent = "Escritorio • Modo descarga segura";
+        desktopNotice.classList.add("visible");
+        // En escritorio ocultamos/desactivamos navigator.share para evitar fallos en WhatsApp Desktop
+        if (btnShareMain) {
+          btnShareMain.style.display = "none";
+          btnShareMain.disabled = true;
+        }
+        shareButtons.forEach((b) => {
+          b.style.display = "none";
+          b.disabled = true;
+        });
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove("show"), 2800);
+    }
+
+    // =========================================================================
+    // 2. ESTADO DE LA APLICACIÓN Y CONTROLES
+    // =========================================================================
+    const state = {
+      visualFile: null,
+      audioFile: null,
+      fitMode: "contain",
+      borderMode: "none",
+      generated: null
+    };
+
+    const visualInput = document.getElementById("visualInput");
+    const audioInput = document.getElementById("audioInput");
+    const visualDropzone = document.getElementById("visualDropzone");
+    const visualInfo = document.getElementById("visualInfo");
+    const audioInfo = document.getElementById("audioInfo");
+    const startSecInput = document.getElementById("startSec");
+    const durRange = document.getElementById("durRange");
+    const gainRange = document.getElementById("gainRange");
+    const normalizeCheck = document.getElementById("normalizeCheck");
+    const generateBtn = document.getElementById("generateBtn");
+
+    visualDropzone.addEventListener("click", () => visualInput.click());
+    visualDropzone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      visualDropzone.classList.add("dragover");
+    });
+    visualDropzone.addEventListener("dragleave", () => visualDropzone.classList.remove("dragover"));
+    visualDropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      visualDropzone.classList.remove("dragover");
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+        setVisualFile(e.dataTransfer.files[0]);
+      }
+    });
+
+    visualInput.addEventListener("change", () => {
+      if (visualInput.files[0]) setVisualFile(visualInput.files[0]);
+    });
+
+    audioInput.addEventListener("change", () => {
+      state.audioFile = audioInput.files[0] || null;
+      audioInfo.textContent = state.audioFile
+        ? `Audio externo: ${state.audioFile.name} (${(state.audioFile.size / 1024).toFixed(1)} KB)`
+        : "Si no subes audio externo, se extraerá el sonido del video (si tiene).";
+    });
+
+    function setVisualFile(file) {
+      state.visualFile = file;
+      visualInfo.textContent = `Seleccionado: ${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} MB)`;
+    }
+
+    startSecInput.addEventListener("input", () => {
+      const v = Math.max(0, parseFloat(startSecInput.value) || 0);
+      document.getElementById("startVal").textContent = `${v.toFixed(1)} s`;
+    });
+
+    durRange.addEventListener("input", () => {
+      document.getElementById("durVal").textContent = `${parseFloat(durRange.value).toFixed(1)} s`;
+    });
+
+    gainRange.addEventListener("input", () => {
+      document.getElementById("gainVal").textContent = `${gainRange.value}%`;
+    });
+
+    normalizeCheck.addEventListener("change", () => {
+      document.getElementById("normState").textContent = normalizeCheck.checked ? "Activa" : "Desactivada";
+    });
+
+    document.querySelectorAll("#fitGroup .seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#fitGroup .seg-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.fitMode = btn.dataset.fit;
+      });
+    });
+
+    document.querySelectorAll("#borderGroup .seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#borderGroup .seg-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.borderMode = btn.dataset.border;
+      });
+    });
+
+    function setProgress(pct, text) {
+      document.getElementById("progressFill").style.width = `${Math.min(100, Math.max(0, pct))}%`;
+      document.getElementById("progressPct").textContent = `${Math.round(pct)}%`;
+      if (text) document.getElementById("statusText").textContent = text;
+    }
+
+    // =========================================================================
+    // 3. DIBUJO EN CANVAS 512x512 CON ESCALA, RECORTE Y BORDE BLANCO
+    // =========================================================================
+    function drawFrame512(ctx, source, fitMode, borderMode) {
+      const size = 512;
+      ctx.clearRect(0, 0, size, size);
+
+      const iw = source.videoWidth || source.naturalWidth || source.width || size;
+      const ih = source.videoHeight || source.naturalHeight || source.height || size;
+
+      const margin = borderMode === "white" ? 18 : 0;
+      const innerSize = size - margin * 2;
+
+      let dw, dh, dx, dy;
+      if (fitMode === "cover") {
+        const scale = Math.max(innerSize / iw, innerSize / ih);
+        dw = iw * scale;
+        dh = ih * scale;
+        dx = margin + (innerSize - dw) / 2;
+        dy = margin + (innerSize - dh) / 2;
+      } else {
+        const scale = Math.min(innerSize / iw, innerSize / ih);
+        dw = iw * scale;
+        dh = ih * scale;
+        dx = margin + (innerSize - dw) / 2;
+        dy = margin + (innerSize - dh) / 2;
+      }
+
+      if (borderMode === "white") {
+        ctx.save();
+        ctx.shadowColor = "rgba(255, 255, 255, 0.96)";
+        ctx.shadowBlur = 0;
+        for (const [ox, oy] of [[-5, 0], [5, 0], [0, -5], [0, 5], [-4, -4], [4, -4], [-4, 4], [4, 4]]) {
+          ctx.drawImage(source, dx + ox, dy + oy, dw, dh);
+        }
+        ctx.restore();
+      }
+
+      ctx.drawImage(source, dx, dy, dw, dh);
+    }
+
+    // =========================================================================
+    // 4. ENSAMBLADOR RIFF / WEBP ANIMADO NATIVO DESDE FRAMES PNG/WEBP
+    // =========================================================================
+    function concatUint8Arrays(arrays) {
+      const total = arrays.reduce((acc, a) => acc + a.length, 0);
+      const out = new Uint8Array(total);
+      let offset = 0;
+      for (const a of arrays) {
+        out.set(a, offset);
+        offset += a.length;
+      }
+      return out;
+    }
+
+    function writeUInt32LE(arr, offset, val) {
+      arr[offset] = val & 0xff;
+      arr[offset + 1] = (val >>> 8) & 0xff;
+      arr[offset + 2] = (val >>> 16) & 0xff;
+      arr[offset + 3] = (val >>> 24) & 0xff;
+    }
+
+    function writeUInt24LE(arr, offset, val) {
+      arr[offset] = val & 0xff;
+      arr[offset + 1] = (val >>> 8) & 0xff;
+      arr[offset + 2] = (val >>> 16) & 0xff;
+    }
+
+    function parseWebPChunks(bytes) {
+      // Verifica cabecera RIFF....WEBP
+      if (
+        bytes.length < 16 ||
+        String.fromCharCode(bytes[0], bytes[1], bytes[2], bytes[3]) !== "RIFF" ||
+        String.fromCharCode(bytes[8], bytes[9], bytes[10], bytes[11]) !== "WEBP"
+      ) {
+        return null;
+      }
+
+      let vp8x = null;
+      const frameChunks = [];
+      let pos = 12;
+
+      while (pos + 8 <= bytes.length) {
+        const fourCC = String.fromCharCode(bytes[pos], bytes[pos + 1], bytes[pos + 2], bytes[pos + 3]);
+        const size =
+          bytes[pos + 4] |
+          (bytes[pos + 5] << 8) |
+          (bytes[pos + 6] << 16) |
+          (bytes[pos + 7] << 24);
+        const dataStart = pos + 8;
+        const dataEnd = Math.min(bytes.length, dataStart + size);
+        const payload = bytes.slice(dataStart, dataEnd);
+
+        if (fourCC === "VP8X" && payload.length >= 10) {
+          vp8x = payload;
+        } else if (fourCC === "VP8 " || fourCC === "VP8L" || fourCC === "ALPH") {
+          frameChunks.push({ fourCC, payload });
+        }
+
+        pos = dataEnd + (size % 2);
+      }
+
+      return { vp8x, frameChunks };
+    }
+
+    function makeChunk(fourCC, payload) {
+      const pad = payload.length % 2 === 1 ? 1 : 0;
+      const chunk = new Uint8Array(8 + payload.length + pad);
+      for (let i = 0; i < 4; i++) chunk[i] = fourCC.charCodeAt(i);
+      writeUInt32LE(chunk, 4, payload.length);
+      chunk.set(payload, 8);
+      return chunk;
+    }
+
+    function buildAnimatedWebP(frameWebPBlobs, durationMsPerFrame, width = 512, height = 512) {
+      const parsedFrames = [];
+      let hasAlpha = false;
+
+      for (const blob of frameWebPBlobs) {
+        const buf = new Uint8Array(blob);
+        const parsed = parseWebPChunks(buf);
+        if (!parsed || parsed.frameChunks.length === 0) continue;
+        if (parsed.vp8x && (parsed.vp8x[0] & 0x10) !== 0) {
+          hasAlpha = true;
+        }
+        if (parsed.frameChunks.some((c) => c.fourCC === "VP8L" || c.fourCC === "ALPH")) {
+          hasAlpha = true;
+        }
+        parsedFrames.push(parsed.frameChunks);
+      }
+
+      if (parsedFrames.length === 0) {
+        throw new Error("No se pudieron leer fotogramas WebP válidos.");
+      }
+
+      const chunks = [];
+
+      // VP8X (10 bytes payload: flags + canvas width-1 + canvas height-1)
+      const vp8xPayload = new Uint8Array(10);
+      vp8xPayload[0] = (hasAlpha ? 0x10 : 0x00) | 0x02; // Alpha + Animation
+      writeUInt24LE(vp8xPayload, 4, width - 1);
+      writeUInt24LE(vp8xPayload, 7, height - 1);
+      chunks.push(makeChunk("VP8X", vp8xPayload));
+
+      // ANIM (6 bytes payload: background color RGBA + loop count 0=infinito)
+      const animPayload = new Uint8Array(6);
+      writeUInt32LE(animPayload, 0, 0x00000000);
+      animPayload[4] = 0; // loop count low
+      animPayload[5] = 0; // loop count high
+      chunks.push(makeChunk("ANIM", animPayload));
+
+      // ANMF por cada fotograma
+      for (const fChunks of parsedFrames) {
+        const subData = concatUint8Arrays(fChunks.map((c) => makeChunk(c.fourCC, c.payload)));
+        // ANMF header = 16 bytes: X/2(3), Y/2(3), W-1(3), H-1(3), Duration(3), Flags(1)
+        const anmfPayload = new Uint8Array(16 + subData.length);
+        writeUInt24LE(anmfPayload, 0, 0);
+        writeUInt24LE(anmfPayload, 3, 0);
+        writeUInt24LE(anmfPayload, 6, width - 1);
+        writeUInt24LE(anmfPayload, 9, height - 1);
+        writeUInt24LE(anmfPayload, 12, Math.max(10, Math.round(durationMsPerFrame)));
+        anmfPayload[15] = 0x02; // dispose to background
+        anmfPayload.set(subData, 16);
+        chunks.push(makeChunk("ANMF", anmfPayload));
+      }
+
+      const body = concatUint8Arrays(chunks);
+      const riff = new Uint8Array(12 + body.length);
+      riff[0] = 82; riff[1] = 73; riff[2] = 70; riff[3] = 70; // RIFF
+      writeUInt32LE(riff, 4, 4 + body.length);
+      riff[8] = 87; riff[9] = 69; riff[10] = 66; riff[11] = 80; // WEBP
+      riff.set(body, 12);
+
+      return new Blob([riff], { type: "image/webp" });
+    }
+
+    async function canvasToWebPBuffer(canvas, quality) {
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/webp", quality));
+      if (!blob) throw new Error("El navegador no devolvió un Blob WebP.");
+      return await blob.arrayBuffer();
+    }
+
+    // =========================================================================
+    // 5. PROCESAMIENTO DE AUDIO (RECORTE, GANANCIA, NORMALIZACIÓN A 0 dB, WAV)
+    // =========================================================================
+    function audioBufferToWavBlob(audioBuffer) {
+      const numChannels = 1;
+      const sampleRate = audioBuffer.sampleRate;
+      const length = audioBuffer.length;
+      const data = audioBuffer.getChannelData(0);
+
+      const buffer = new ArrayBuffer(44 + length * 2);
+      const view = new DataView(buffer);
+
+      const writeStr = (off, str) => {
+        for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i));
+      };
+
+      writeStr(0, "RIFF");
+      view.setUint32(4, 36 + length * 2, true);
+      writeStr(8, "WAVE");
+      writeStr(12, "fmt ");
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true); // PCM
+      view.setUint16(22, numChannels, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * numChannels * 2, true);
+      view.setUint16(32, numChannels * 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, "data");
+      view.setUint32(40, length * 2, true);
+
+      let offset = 44;
+      for (let i = 0; i < length; i++) {
+        const s = Math.max(-1, Math.min(1, data[i]));
+        view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+        offset += 2;
+      }
+
+      return new Blob([buffer], { type: "audio/wav" });
+    }
+
+    async function procesarAudio(file, startSec, durationSec, gainPct, normalize) {
+      if (!file) return null;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      const ctx = new AudioCtx();
+      try {
+        const arrayBuf = await file.arrayBuffer();
+        const decoded = await ctx.decodeAudioData(arrayBuf);
+        const sr = decoded.sampleRate;
+        const startSample = Math.min(decoded.length, Math.max(0, Math.floor(startSec * sr)));
+        const frameCount = Math.min(decoded.length - startSample, Math.max(1, Math.floor(durationSec * sr)));
+        if (frameCount <= 0) return null;
+
+        const outBuf = ctx.createBuffer(1, frameCount, sr);
+        const dst = outBuf.getChannelData(0);
+
+        // Mezclar canales si es estéreo
+        for (let ch = 0; ch < decoded.numberOfChannels; ch++) {
+          const src = decoded.getChannelData(ch);
+          const weight = 1 / decoded.numberOfChannels;
+          for (let i = 0; i < frameCount; i++) {
+            dst[i] += src[startSample + i] * weight;
+          }
+        }
+
+        let gainMultiplier = gainPct / 100;
+        if (normalize) {
+          let peak = 0;
+          for (let i = 0; i < frameCount; i++) {
+            const abs = Math.abs(dst[i] * gainMultiplier);
+            if (abs > peak) peak = abs;
+          }
+          if (peak > 0.0001) {
+            gainMultiplier *= 0.99 / peak; // pico cercano a 0 dB sin clipping
+          }
+        }
+
+        for (let i = 0; i < frameCount; i++) {
+          dst[i] = Math.max(-1, Math.min(1, dst[i] * gainMultiplier));
+        }
+
+        return audioBufferToWavBlob(outBuf);
+      } catch (e) {
+        return null;
+      } finally {
+        ctx.close().catch(() => {});
+      }
+    }
+
+    // =========================================================================
+    // 6. GRABACIÓN DE VIDEO CUADRADO 512x512 CON AUDIO SINCRONIZADO
+    // =========================================================================
+    async function grabarVideoConAudio(canvas, audioBlob, durationSec) {
+      if (typeof MediaRecorder === "undefined" || !canvas.captureStream) {
+        return null;
+      }
+
+      const stream = canvas.captureStream(15);
+      let audioCtx = null;
+      let audioEl = null;
+
+      if (audioBlob) {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioCtx();
+          const dest = audioCtx.createMediaStreamDestination();
+          audioEl = new Audio();
+          audioEl.src = URL.createObjectURL(audioBlob);
+          audioEl.volume = 0.01;
+          const srcNode = audioCtx.createMediaElementSource(audioEl);
+          srcNode.connect(dest);
+          dest.stream.getAudioTracks().forEach((track) => stream.addTrack(track));
+          await audioEl.play().catch(() => {});
+        } catch (_) {
+          // Si falla el enlace de audio en stream, continúa con video
+        }
+      }
+
+      const mimeCandidates = [
+        "video/webm;codecs=vp9,opus",
+        "video/webm;codecs=vp8,opus",
+        "video/webm"
+      ];
+      const mimeType = mimeCandidates.find((m) => MediaRecorder.isTypeSupported(m)) || "";
+
+      return new Promise((resolve) => {
+        const chunks = [];
+        let recorder;
+        try {
+          recorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+        } catch (_) {
+          if (audioEl) URL.revokeObjectURL(audioEl.src);
+          if (audioCtx) audioCtx.close().catch(() => {});
+          resolve(null);
+          return;
+        }
+
+        recorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) chunks.push(e.data);
+        };
+        recorder.onstop = () => {
+          if (audioEl) {
+            audioEl.pause();
+            URL.revokeObjectURL(audioEl.src);
+          }
+          if (audioCtx) audioCtx.close().catch(() => {});
+          if (chunks.length === 0) {
+            resolve(null);
+          } else {
+            resolve(new Blob(chunks, { type: recorder.mimeType || "video/webm" }));
+          }
+        };
+
+        recorder.start();
+        setTimeout(() => {
+          if (recorder.state !== "inactive") recorder.stop();
+        }, Math.min(10000, Math.max(1000, durationSec * 1000)));
+      });
+    }
+
+    // =========================================================================
+    // 7. EMPAQUETADOR ZIP NATIVO (STORED CRC32, SIN DEPENDENCIAS EXTERNAS)
+    // =========================================================================
+    const CRC_TABLE = (() => {
+      const table = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+        table[i] = c >>> 0;
+      }
+      return table;
+    })();
+
+    function crc32(bytes) {
+      let crc = 0xffffffff;
+      for (let i = 0; i < bytes.length; i++) {
+        crc = CRC_TABLE[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+      }
+      return (crc ^ 0xffffffff) >>> 0;
+    }
+
+    async function crearZipPack(entries) {
+      const encoder = new TextEncoder();
+      const localParts = [];
+      const centralParts = [];
+      let offset = 0;
+
+      for (const item of entries) {
+        const nameBytes = encoder.encode(item.name);
+        const dataBytes = new Uint8Array(await item.blob.arrayBuffer());
+        const checksum = crc32(dataBytes);
+
+        // Local file header (30 bytes + name)
+        const localHdr = new Uint8Array(30 + nameBytes.length);
+        const lv = new DataView(localHdr.buffer);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true); // UTF-8
+        lv.setUint16(8, 0, true); // STORE
+        lv.setUint16(10, 0, true);
+        lv.setUint16(12, 0x21, true);
+        lv.setUint32(14, checksum, true);
+        lv.setUint32(18, dataBytes.length, true);
+        lv.setUint32(22, dataBytes.length, true);
+        lv.setUint16(26, nameBytes.length, true);
+        lv.setUint16(28, 0, true);
+        localHdr.set(nameBytes, 30);
+
+        localParts.push(localHdr, dataBytes);
+
+        // Central directory header (46 bytes + name)
+        const cenHdr = new Uint8Array(46 + nameBytes.length);
+        const cv = new DataView(cenHdr.buffer);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, 0, true);
+        cv.setUint16(14, 0x21, true);
+        cv.setUint32(16, checksum, true);
+        cv.setUint32(20, dataBytes.length, true);
+        cv.setUint32(24, dataBytes.length, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint16(30, 0, true);
+        cv.setUint16(32, 0, true);
+        cv.setUint16(34, 0, true);
+        cv.setUint16(36, 0, true);
+        cv.setUint32(38, 0x81a40000, true);
+        cv.setUint32(42, offset, true);
+        cenHdr.set(nameBytes, 46);
+
+        centralParts.push(cenHdr);
+        offset += localHdr.length + dataBytes.length;
+      }
+
+      const centralDir = concatUint8Arrays(centralParts);
+      const localDir = concatUint8Arrays(localParts);
+
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, entries.length, true);
+      ev.setUint16(10, entries.length, true);
+      ev.setUint32(12, centralDir.length, true);
+      ev.setUint32(16, localDir.length, true);
+      ev.setUint16(20, 0, true);
+
+      return new Blob([localDir, centralDir, eocd], { type: "application/zip" });
+    }
+
+    // =========================================================================
+    // 8. FLUJO PRINCIPAL DE GENERACIÓN
+    // =========================================================================
+    generateBtn.addEventListener("click", async () => {
+      generateBtn.disabled = true;
+      setProgress(5, "Preparando lienzo 512×512 px...");
+
+      try {
+        const startSec = Math.max(0, parseFloat(startSecInput.value) || 0);
+        const durationSec = Math.min(10, Math.max(1, parseFloat(durRange.value) || 4));
+        const gainPct = parseFloat(gainRange.value) || 100;
+        const normalize = normalizeCheck.checked;
+        const fitMode = state.fitMode;
+        const borderMode = state.borderMode;
+
+        const canvas = document.createElement("canvas");
+        canvas.width = 512;
+        canvas.height = 512;
+        const ctx = canvas.getContext("2d");
+
+        // Ícono de bandeja 96x96 px
+        const trayCanvas = document.createElement("canvas");
+        trayCanvas.width = 96;
+        trayCanvas.height = 96;
+        const trayCtx = trayCanvas.getContext("2d");
+
+        let webpBlob;
+        let isAnimated = false;
+
+        if (!state.visualFile) {
+          // Generación de demostración animada si el usuario aún no cargó archivo
+          isAnimated = true;
+          const totalFrames = 12;
+          const frameBuffers = [];
+          for (let i = 0; i < totalFrames; i++) {
+            const t = i / totalFrames;
+            ctx.clearRect(0, 0, 512, 512);
+            ctx.fillStyle = "#16242e";
+            ctx.beginPath();
+            ctx.arc(256, 256, 220, 0, Math.PI * 2);
+            ctx.fill();
+
+            const pulse = 1 + 0.12 * Math.sin(t * Math.PI * 2);
+            ctx.save();
+            ctx.translate(256, 256);
+            ctx.scale(pulse, pulse);
+            ctx.fillStyle = "#25d366";
+            ctx.beginPath();
+            ctx.arc(0, 0, 120, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = "#06140b";
+            ctx.font = "bold 44px sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText("WA", 0, 2);
+            ctx.restore();
+
+            frameBuffers.push(await canvasToWebPBuffer(canvas, 0.72));
+            setProgress(10 + (i / totalFrames) * 35, `Generando cuadro ${i + 1}/${totalFrames}...`);
+          }
+          webpBlob = buildAnimatedWebP(frameBuffers, (durationSec * 1000) / totalFrames);
+        } else if (state.visualFile.type.startsWith("image/")) {
+          const img = new Image();
+          const url = URL.createObjectURL(state.visualFile);
+          await new Promise((res, rej) => {
+            img.onload = res;
+            img.onerror = () => rej(new Error("No se pudo cargar la imagen."));
+            img.src = url;
+          });
+          drawFrame512(ctx, img, fitMode, borderMode);
+          URL.revokeObjectURL(url);
+
+          let q = 0.85;
+          let buf = await canvasToWebPBuffer(canvas, q);
+          while (buf.byteLength > 100 * 1024 && q > 0.2) {
+            q -= 0.1;
+            buf = await canvasToWebPBuffer(canvas, q);
+          }
+          webpBlob = new Blob([buf], { type: "image/webp" });
+          setProgress(45, "Sticker estático WebP listo...");
+        } else {
+          // Video
+          isAnimated = true;
+          const video = document.createElement("video");
+          video.muted = true;
+          video.playsInline = true;
+          video.preload = "auto";
+          const url = URL.createObjectURL(state.visualFile);
+          video.src = url;
+
+          await new Promise((res, rej) => {
+            video.onloadedmetadata = res;
+            video.onerror = () => rej(new Error("No se pudo cargar el video."));
+          });
+
+          const effectiveStart = Math.min(startSec, Math.max(0, video.duration - 0.5));
+          const effectiveDur = Math.min(durationSec, Math.max(0.5, video.duration - effectiveStart));
+
+          const configs = [
+            { fps: 10, q: 0.68 },
+            { fps: 8, q: 0.52 },
+            { fps: 6, q: 0.36 },
+            { fps: 5, q: 0.24 }
+          ];
+
+          for (let cIdx = 0; cIdx < configs.length; cIdx++) {
+            const { fps, q } = configs[cIdx];
+            const frameCount = Math.max(2, Math.min(60, Math.round(effectiveDur * fps)));
+            const step = effectiveDur / frameCount;
+            const buffers = [];
+
+            for (let f = 0; f < frameCount; f++) {
+              const targetTime = effectiveStart + f * step;
+              video.currentTime = targetTime;
+              await new Promise((res) => {
+                const onSeek = () => {
+                  video.removeEventListener("seeked", onSeek);
+                  res();
+                };
+                video.addEventListener("seeked", onSeek);
+              });
+              drawFrame512(ctx, video, fitMode, borderMode);
+              buffers.push(await canvasToWebPBuffer(canvas, q));
+              setProgress(15 + ((cIdx * frameCount + f) / (configs.length * frameCount)) * 35, `Optimizando WebP (${fps} FPS)...`);
+            }
+
+            const candidate = buildAnimatedWebP(buffers, step * 1000);
+            webpBlob = candidate;
+            if (candidate.size <= 500 * 1024 || cIdx === configs.length - 1) {
+              break;
+            }
+          }
+
+          URL.revokeObjectURL(url);
+        }
+
+        // Ícono de bandeja 96x96
+        trayCtx.clearRect(0, 0, 96, 96);
+        trayCtx.drawImage(canvas, 0, 0, 96, 96);
+        const trayBlob = await new Promise((res) => trayCanvas.toBlob(res, "image/png", 0.85));
+
+        setProgress(60, "Procesando pista de audio...");
+        const audioSource = state.audioFile || (state.visualFile && state.visualFile.type.startsWith("video/") ? state.visualFile : null);
+        const audioBlob = await procesarAudio(audioSource, startSec, durationSec, gainPct, normalize);
+
+        setProgress(78, "Generando clip cuadrado con sonido...");
+        const videoBlob = await grabarVideoConAudio(canvas, audioBlob, durationSec);
+
+        const metadataObj = {
+          packName: document.getElementById("packName").value.trim() || "Mis Stickers con Audio",
+          author: document.getElementById("packAuthor").value.trim() || "StickerStudio WA",
+          emojis: document.getElementById("packEmojis").value.split(",").map((s) => s.trim()).filter(Boolean),
+          animated: isAnimated,
+          durationSec,
+          startSec,
+          generatedAt: new Date().toISOString()
+        };
+        const jsonBlob = new Blob([JSON.stringify(metadataObj, null, 2)], { type: "application/json" });
+
+        setProgress(90, "Empaquetando ZIP...");
+        const zipEntries = [
+          { name: "sticker_512x512.webp", blob: webpBlob },
+          { name: "tray_icon_96x96.png", blob: trayBlob },
+          { name: "metadata_pack.json", blob: jsonBlob }
+        ];
+        if (audioBlob) zipEntries.push({ name: "sticker_audio.wav", blob: audioBlob });
+        if (videoBlob) zipEntries.push({ name: "sticker_con_sonido_importar.webm", blob: videoBlob });
+        const zipBlob = await crearZipPack(zipEntries);
+
+        state.generated = {
+          webp: { blob: webpBlob, name: "sticker_512x512.webp" },
+          tray: { blob: trayBlob, name: "tray_icon_96x96.png" },
+          audio: audioBlob ? { blob: audioBlob, name: "sticker_audio.wav" } : null,
+          video: videoBlob ? { blob: videoBlob, name: "sticker_con_sonido_importar.webm" } : null,
+          json: { blob: jsonBlob, name: "metadata_pack.json" },
+          zip: { blob: zipBlob, name: "pack_sticker_whatsapp.zip" }
+        };
+
+        renderResults(isAnimated);
+        setProgress(100, "¡Archivos listos!");
+        showToast("Sticker y archivos generados correctamente.");
+      } catch (err) {
+        setProgress(0, `Error: ${err.message || err}`);
+        showToast(err.message || "Error al generar los archivos.");
+      } finally {
+        generateBtn.disabled = false;
+      }
+    });
+
+    // =========================================================================
+    // 9. RENDERIZADO DE RESULTADOS, DESCARGAS Y COMPARTIR
+    // =========================================================================
+    function renderResults(isAnimated) {
+      const g = state.generated;
+      if (!g) return;
+
+      const stage = document.getElementById("previewStage");
+      stage.innerHTML = "";
+      const webpUrl = URL.createObjectURL(g.webp.blob);
+      const img = document.createElement("img");
+      img.src = webpUrl;
+      img.alt = "Vista previa sticker WebP";
+      stage.appendChild(img);
+
+      const audioEl = document.getElementById("previewAudio");
+      if (g.audio) {
+        audioEl.src = URL.createObjectURL(g.audio.blob);
+        audioEl.hidden = false;
+      } else {
+        audioEl.hidden = true;
+      }
+
+      const limitKb = isAnimated ? 500 : 100;
+      const webpKb = (g.webp.blob.size / 1024).toFixed(1);
+      document.getElementById("sizeBadge").textContent = `${webpKb} KB / máx ${limitKb} KB`;
+
+      const movil = esDispositivoMovil();
+      document.getElementById("btnDownloadZip").disabled = false;
+      const btnShareMain = document.getElementById("btnCompartirWhatsApp");
+      btnShareMain.disabled = !movil;
+
+      // Actualizar filas
+      const items = document.querySelectorAll("#fileList .file-item");
+      const updateRow = (idx, itemObj, extraNote) => {
+        const row = items[idx];
+        const sub = row.querySelector(".file-sub");
+        const dlBtn = row.querySelector("[data-dl]");
+        const shBtn = row.querySelector("[data-share]");
+        if (itemObj) {
+          sub.textContent = `${(itemObj.blob.size / 1024).toFixed(1)} KB • ${extraNote}`;
+          dlBtn.disabled = false;
+          if (shBtn) shBtn.disabled = !movil;
+        } else {
+          sub.textContent = `No disponible (${extraNote})`;
+          dlBtn.disabled = true;
+          if (shBtn) shBtn.disabled = true;
+        }
+      };
+
+      updateRow(0, g.webp, isAnimated ? "WebP animado 512×512" : "WebP estático 512×512");
+      updateRow(1, g.tray, "Ícono bandeja 96×96");
+      updateRow(2, g.audio, "Audio recortado WAV");
+      updateRow(3, g.video, "Clip cuadrado con sonido");
+      updateRow(4, g.json, "Manifiesto del pack");
+    }
+
+    function descargarBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    async function compartirODescargar(entry) {
+      if (!entry) return;
+      // En escritorio nunca se invoca navigator.share con archivos
+      if (!esDispositivoMovil()) {
+        descargarBlob(entry.blob, entry.name);
+        return;
+      }
+
+      const file = new File([entry.blob], entry.name, {
+        type: entry.blob.type || "application/octet-stream"
+      });
+
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            files: [file],
+            title: entry.name
+          });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+
+      descargarBlob(entry.blob, entry.name);
+    }
+
+    document.getElementById("btnDownloadZip").addEventListener("click", () => {
+      if (state.generated && state.generated.zip) {
+        descargarBlob(state.generated.zip.blob, state.generated.zip.name);
+      }
+    });
+
+    document.getElementById("btnCompartirWhatsApp").addEventListener("click", () => {
+      if (!state.generated || !esDispositivoMovil()) return;
+      const principal = state.generated.video || state.generated.webp;
+      compartirODescargar(principal);
+    });
+
+    document.querySelectorAll("[data-dl]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.dl;
+        if (state.generated && state.generated[key]) {
+          descargarBlob(state.generated[key].blob, state.generated[key].name);
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-share]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!esDispositivoMovil()) return;
+        const key = btn.dataset.share;
+        if (state.generated && state.generated[key]) {
+          compartirODescargar(state.generated[key]);
+        }
+      });
+    });
+
+    window.addEventListener("DOMContentLoaded", aplicarPoliticaDispositivo);
+    window.addEventListener("resize", aplicarPoliticaDispositivo);
+  </script>
+</body>
+</html>
